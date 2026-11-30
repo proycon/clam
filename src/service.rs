@@ -283,7 +283,7 @@ impl Service {
                 let fpath = format!("{}/{{project}}/upload", endpoint.normpath());
                 router = router.route(
                     fpath.as_str(),
-                    get(upload_input_file_multipart)
+                    post(upload_input_file_multipart)
                         .layer::<Extension<usize>, Infallible>(Extension(endpoint_index))
                         .layer(DefaultBodyLimit::max(
                             endpoint.max_body_size() * 1024 * 1024,
