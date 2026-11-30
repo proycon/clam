@@ -915,7 +915,7 @@ async fn upload_input_file(
 }
 
 async fn upload_input_file_multipart(
-    Path((project, parameter_id)): Path<(String, String)>,
+    Path(project): Path<String>,
     Extension(endpoint_index): Extension<usize>,
     Extension(user): Extension<CurrentUser>,
     state: State<Arc<ServiceState>>,
@@ -926,12 +926,6 @@ async fn upload_input_file_multipart(
         .map_err(|_| ApiError::InvalidName("project name invalid"))
         .map_render_error(state.as_ref(), &headers)?;
 
-    let parameter = project
-        .endpoint()
-        .parameter(parameter_id.as_str())
-        .ok_or_else(|| ApiError::InvalidName("Invalid parameter specified for upload"))
-        .map_render_error(state.as_ref(), &headers)?;
-
     // Iterate through all the fields/files in the multipart form submission
     while let Some(mut field) = multipart
         .next_field()
@@ -939,18 +933,26 @@ async fn upload_input_file_multipart(
         .map_err(|e| ApiError::UploadError(format!("Upload error in Multipart: {e}")))
         .map_render_error(state.as_ref(), &headers)?
     {
-        if field.file_name().is_none() || field.file_name() == Some("") {
+        if field.name().is_none() || field.file_name().is_none() || field.file_name() == Some("") {
             //ignore empty file fields
             continue;
         }
+
+        let parameter = project
+            .endpoint()
+            .parameter(field.name().unwrap())
+            .ok_or_else(|| ApiError::InvalidName("Invalid parameter specified for upload"))
+            .map_render_error(state.as_ref(), &headers)?;
+
         let filename = parameter
             .validate_filename(field.name().unwrap_or_default())
             .map_render_error(state.as_ref(), &headers)?;
 
-        if let Some(filepath) = project.input_file(parameter_id.as_str(), filename.as_str(), false)
+        if let Some(filepath) =
+            project.input_file(parameter.id().as_str(), filename.as_str(), false)
         {
             project
-                .create_parameter_dir(parameter_id.as_str())
+                .create_parameter_dir(parameter.id().as_str())
                 .map_err(|e| Into::<ApiError>::into(e))
                 .map_render_error(state.as_ref(), &headers)?;
             let mut file = File::create(&filepath)

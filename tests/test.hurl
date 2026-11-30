@@ -195,3 +195,17 @@ Content-type: text/plain
 ```
 HELLO WORLD
 ```
+
+# Project test: Project creation (PUT)
+PUT http://127.0.0.1:8080/testproject2
+HTTP 201
+
+# Project test: Multipart file upload
+POST http://127.0.0.1:8080/testproject2/upload
+[Multipart]
+inputtxt: test.txt,hello.txt; text/plain
+HTTP 201
+
+# Cleanup
+DELETE http://127.0.0.1:8080/testproject2
+HTTP 204
