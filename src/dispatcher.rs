@@ -487,7 +487,8 @@ impl Dispatcher {
                                     {
                                         debug!(
                                             "background service #{} (job {}), signaled it is up!",
-                                            *index, job_id
+                                            *index + 1,
+                                            job_id
                                         );
                                         bgservicestate_map[*index] = BackgroundServiceState::Up {
                                             last_used_time: SystemTime::now()
