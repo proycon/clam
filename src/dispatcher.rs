@@ -108,23 +108,32 @@ impl Dispatcher {
         if let Ok(mut project_job_map) = self.state.project_job_map.write() {
             // check if a job is already associated, don't allow running two jobs for the same project and user combination
             if let Some(job_id) = project_job_map.get(&projectkey) {
-                let mut already_exists = false;
-                if let Ok(jobs) = self.state.running_jobs.read() {
-                    if jobs.contains_key(&job_id) {
-                        already_exists = true;
+                if job_id != job.id() {
+                    let mut already_exists = false;
+                    if let Ok(jobs) = self.state.running_jobs.read() {
+                        if jobs.contains_key(&job_id) {
+                            already_exists = true;
+                        }
                     }
-                }
-                if let Ok(jobs) = self.state.pending_jobs.read() {
-                    if jobs.iter().any(|j| j.id() == job_id) {
-                        already_exists = true;
+                    if let Ok(jobs) = self.state.pending_jobs.read() {
+                        if jobs.iter().any(|j| j.id() == job_id) {
+                            already_exists = true;
+                        }
                     }
-                }
-                if already_exists {
-                    return Err(
-                        "A job is already running for this project, refusing to start another one!",
-                    );
+                    if already_exists {
+                        return Err(
+                            "A job is already running for this project, refusing to start another one!",
+                        );
+                    }
                 }
             }
+            debug!(
+                "Associated project {:?} (for user {} and endpoint #{}) with job {}",
+                projectkey.name(),
+                projectkey.user(),
+                projectkey.endpoint_index() + 1,
+                job.id(),
+            );
             project_job_map.insert(projectkey, *job.id());
             Ok(())
         } else {
