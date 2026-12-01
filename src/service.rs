@@ -945,7 +945,7 @@ async fn upload_input_file_multipart(
             .map_render_error(state.as_ref(), &headers)?;
 
         let filename = parameter
-            .validate_filename(field.name().unwrap_or_default())
+            .validate_filename(field.file_name().unwrap())
             .map_render_error(state.as_ref(), &headers)?;
 
         if let Some(filepath) =
