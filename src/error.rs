@@ -6,6 +6,7 @@ use axum::{
 };
 use serde::Serialize;
 use serde::ser::SerializeStruct;
+use tracing::debug;
 
 #[derive(Debug)]
 pub enum ClamError {
@@ -98,10 +99,12 @@ impl ApiError {
     }
 
     pub fn into_json_response(self) -> Response {
+        debug!("ApiError response (as JSON): {:?}", self);
         (self.statuscode(), Json(self)).into_response()
     }
 
     pub fn into_html_response(self, state: &ServiceState) -> Response {
+        debug!("ApiError response (as HTML): {:?}", self);
         let statuscode = self.statuscode();
         let statuscode_int = statuscode.as_u16();
         let context = match self {
