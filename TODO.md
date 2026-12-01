@@ -8,6 +8,7 @@
     - [ ] Less intrusive status page refreshes
 - [ ] Fix swagger validator errors (see bottom-right corner of swagger UI)
     - [ ] Update utoipa dependency
+- [ ] UI: Implement ability to do Basic Authentication even though OIDC is enabled
 
 ## In progress
 
