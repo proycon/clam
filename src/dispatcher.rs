@@ -508,7 +508,7 @@ impl Dispatcher {
                             .unwrap()
                             .as_secs() as usize;
                         if let Ok(mut bgservicestate_map) = self.state.bgservicestate_map.write() {
-                            for (i, state) in bgservicestate_map.iter_mut().enumerate() {
+                            'outer: for (i, state) in bgservicestate_map.iter_mut().enumerate() {
                                 if let Some(unload_time) =
                                     *self.state.background_service(i).unload_time()
                                 {
@@ -519,6 +519,15 @@ impl Dispatcher {
                                     {
                                         if *last_used_time + unload_time >= now {
                                             if let Ok(jobs) = self.state.running_jobs.read() {
+                                                //verify the background service is not still in use by a running job
+                                                for (_, job) in jobs.iter() {
+                                                    if job.background_services().contains(&i) {
+                                                        //still in use! update timestamp
+                                                        *last_used_time = now;
+                                                        continue 'outer;
+                                                    }
+                                                }
+
                                                 if let Some(job) = jobs.get(&job) {
                                                     debug!("unloading background job {:?}", job);
                                                     job.kill();
