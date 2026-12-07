@@ -11,11 +11,11 @@ jobs:
       run:
         shell: sh
     steps:
-      - uses: actions/checkout@v7
       - name: Install dependencies
         run: |
           apk add --no-cache hurl cargo rustc make nodejs
         #^-- nodejs is needed for the checkout runner
+      - uses: actions/checkout@v7
       - name: Test
         run: |
           make test
