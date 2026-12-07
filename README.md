@@ -1,3 +1,6 @@
+[![Project Status: Active -- The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![Codeberg build](https://codeberg.org/proycon/clam/badges/workflows/test.yaml/badge.svg?branch=clam-4.0)](https://codeberg.org/proycon/codemetapy/actions)
+
 # CLAM
 
 CLAM turns command-line applications into RESTful webservice with a
