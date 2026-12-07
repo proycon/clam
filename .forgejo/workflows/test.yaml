@@ -1,0 +1,21 @@
+name: Test
+on:
+  push:
+    branches: [clam-4.0]
+jobs:
+  test:
+    runs-on: codeberg-medium
+    container: alpine:edge
+    #^-- edge is needed because hurl is not in stable yet
+    defaults:
+      run:
+        shell: sh
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install dependencies
+        run: |
+          apk add =-no-cache hurl cargo rustc make nodejs
+        #^-- nodejs is needed for the checkout runner
+      - name: Test
+        run: |
+          make test
