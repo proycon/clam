@@ -1,5 +1,5 @@
 [package]
-name = "clam"
+name = "clam-server"
 version = "4.0.0"
 edition = "2024"
 authors = ["Maarten van Gompel <proycon@anaproy.nl>"]
@@ -9,6 +9,13 @@ license = "AGPL-3.0-only"
 readme = "README.md"
 repository = "https://github.com/proycon/clam"
 keywords = [ "webservice", "rest"]
+
+[lib]
+name = "clam"
+
+[[bin]]
+name = "clam"
+path = "src/main.rs"
 
 [dependencies]
 axum = { version = "0.8.9", features = ["multipart", "macros"] }
