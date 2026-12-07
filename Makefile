@@ -21,7 +21,7 @@ check-dependencies deps:
 test-deps:
 	@if ! command -v hurl > /dev/null; then echo "test dependency 'hurl' is not installed, please install it first..">&2; exit 1; fi
 	@if ! command -v socat > /dev/null; then echo "test dependency 'socat' is not installed, please install it first..">&2; exit 1; fi
-	@if ! command -v socat > /dev/null; then echo "test dependency 'dex' is not installed, you need it only if you want to run authentication tests..">&2; exit 1; fi
+	@if ! command -v dex > /dev/null; then echo "test dependency 'dex' is not installed, you need it only if you want to run authentication tests..">&2; exit 1; fi
 
 .PHONY: test
 test: test-deps
