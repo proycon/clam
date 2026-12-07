@@ -13,6 +13,7 @@ jobs:
     steps:
       - name: Install dependencies
         run: |
+          echo "https://cdn.alpinelinux.org/edge/testing" >> /etc/apk/repositories
           apk add --no-cache hurl cargo rustc make nodejs
         #^-- nodejs is needed for the checkout runner
       - uses: actions/checkout@v7
