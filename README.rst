@@ -2,6 +2,10 @@
 CLAM: Computational Linguistics Application Mediator
 =======================================================
 
+.. image:: https://www.repostatus.org/badges/latest/moved.svg
+   :alt: Project Status: Moved -- The project has been moved to a new location, and the version at that location should be considered authoritative.
+   :target: https://www.repostatus.org/#moved
+
 .. image:: https://github.com/proycon/clam/actions/workflows/clam.yml/badge.svg?branch=master
     :target: https://github.com/proycon/clam/actions/
 
@@ -19,9 +23,11 @@ CLAM: Computational Linguistics Application Mediator
 .. image:: http://applejack.science.ru.nl/lamabadge.php/clam
    :target: http://applejack.science.ru.nl/languagemachines/
 
-.. image:: https://www.repostatus.org/badges/latest/active.svg
-   :alt: Project Status: Active – The project has reached a stable, usable state and is being actively developed.
-   :target: https://www.repostatus.org/#active
+--------------------------------------------------------
+
+**IMPORTANT NOTE: [CLAM v3 IS DEPRECATED SINCE 2026-12](https://github.com/proycon/clam/issues/116), CLAM v4 IS NOW AVAILABLE BUT THE PROJECT HAS MIGRATED FROM GITHUB TO [CODEBERG](https://codeberg.org/proycon/clam) !!!**
+
+--------------------------------------------------------
 
 
 *by Maarten van Gompel*
