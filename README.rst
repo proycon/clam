@@ -25,7 +25,7 @@ CLAM: Computational Linguistics Application Mediator
 
 --------------------------------------------------------
 
-**IMPORTANT NOTE: [CLAM v3 IS DEPRECATED SINCE 2026-12](https://github.com/proycon/clam/issues/116), CLAM v4 IS NOW AVAILABLE BUT THE PROJECT HAS MIGRATED FROM GITHUB TO [CODEBERG](https://codeberg.org/proycon/clam) !!!**
+**IMPORTANT NOTE: `CLAM v3 IS DEPRECATED SINCE 2026-12 <https://github.com/proycon/clam/issues/116>`_, CLAM v4 IS NOW AVAILABLE BUT THE PROJECT HAS MIGRATED FROM GITHUB TO `CODEBERG <https://codeberg.org/proycon/clam>`_ !!!**
 
 --------------------------------------------------------
 
